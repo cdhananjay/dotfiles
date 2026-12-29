@@ -4,6 +4,16 @@ Personal Arch Linux + Hyprland dotfiles, mirroring `$HOME` structure.
 
 > For automated setup by an AI agent, see [AGENTS.md](AGENTS.md).
 
+## Screenshots
+
+![Desktop with Waybar](Pictures/1.png)
+
+![Ghostty terminal with fastfetch](Pictures/2.png)
+
+![Tiled workspace with Yazi, Ghostty, and editor](Pictures/3.png)
+
+![Fuzzel application launcher](Pictures/4.png)
+
 ## Directory Structure
 
 ```text
@@ -49,6 +59,10 @@ dotfiles/
 │           ├── power-shutdown.svg
 │           └── yay-install.svg
 ├── Pictures/
+│   ├── 1.png
+│   ├── 2.png
+│   ├── 3.png
+│   ├── 4.png
 │   └── Wallpapers/wallpaper.jpg
 └── sddm/
     ├── theme.conf
