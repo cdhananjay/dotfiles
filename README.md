@@ -10,6 +10,7 @@ Personal Arch Linux + Hyprland dotfiles, mirroring `$HOME` structure.
 dotfiles/
 ├── .bashrc
 ├── .config/
+│   ├── copyq/themes/zinc-dark.ini
 │   ├── dolphinrc
 │   ├── fuzzel/fuzzel.ini
 │   ├── ghostty/config.ghostty
@@ -68,6 +69,7 @@ Target system: **Arch Linux** (with Hyprland's Lua config format — currently v
 | --- | --- | --- |
 | Hyprland desktop | `hyprland` `hyprlock` `hyprpaper` | Window manager, lock screen, wallpaper |
 | Bar / Launcher / OSD | `waybar` `fuzzel` `swayosd` | Status bar, app launcher, volume/brightness/media OSD |
+| Screenshots / Clipboard | `grim` `slurp` `wl-clipboard` `copyq` | Region/full screenshots (`Print` / `Shift+Print`), clipboard history (`Super+V`) |
 | Terminal & apps | `ghostty` `yazi` `dolphin` | Terminal, TUI file manager (`Super+Shift+F`), GUI file manager |
 | CLI & shell tools | `eza` `zoxide` `fzf` `playerctl` | `.bashrc` aliases/`cd`, `pkg-fzf`, media keys |
 | Audio / Network / Bluetooth | `pipewire` `pipewire-pulse` `wireplumber` `networkmanager` `bluez` `bluetui` `brightnessctl` | Waybar modules (`pulseaudio`, `network` via `nmtui`, `bluetooth` via `bluetui`, `backlight`) |
@@ -79,6 +81,7 @@ Install command:
 sudo pacman -S --needed \
   hyprland hyprlock hyprpaper \
   waybar fuzzel swayosd \
+  grim slurp wl-clipboard copyq \
   ghostty yazi dolphin \
   eza zoxide fzf playerctl \
   pipewire pipewire-pulse wireplumber \

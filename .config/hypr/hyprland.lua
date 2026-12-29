@@ -60,6 +60,7 @@ hl.on("hyprland.start", function ()
   hl.exec_cmd("swayosd-server")
   hl.exec_cmd("waybar")
   hl.exec_cmd("hyprpaper")
+  hl.exec_cmd("copyq --start-server")
 end)
 
 
@@ -291,6 +292,13 @@ hl.bind(mainMod .. " + space", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
 
+-- Screenshots (saved to ~/Pictures/Screenshots and copied to clipboard)
+hl.bind("Print",         hl.dsp.exec_cmd([[sh -c 'mkdir -p "$HOME/Pictures/Screenshots" && geom=$(slurp) && grim -g "$geom" - | tee "$HOME/Pictures/Screenshots/screenshot-$(date +%Y%m%d-%H%M%S).png" | wl-copy --type image/png']]))
+hl.bind("SHIFT + Print", hl.dsp.exec_cmd([[sh -c 'mkdir -p "$HOME/Pictures/Screenshots" && grim - | tee "$HOME/Pictures/Screenshots/screenshot-$(date +%Y%m%d-%H%M%S).png" | wl-copy --type image/png']]))
+
+-- Clipboard history (via CopyQ)
+hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("copyq toggle"))
+
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))
 hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
@@ -393,6 +401,15 @@ hl.window_rule({
     match  = { title = "^(Install Package \\((pacman|yay)\\)|Remove Package)$" },
     float  = true,
     size   = "900 600",
+    center = true,
+})
+
+-- Floating window for CopyQ clipboard manager
+hl.window_rule({
+    name   = "copyq-float",
+    match  = { class = "^(com\\.github\\.hluk\\.copyq|copyq)$" },
+    float  = true,
+    size   = "700 500",
     center = true,
 })
 

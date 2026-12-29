@@ -17,6 +17,7 @@ Install the desktop, terminal, shell, audio/network/bluetooth, and font packages
 sudo pacman -S --needed \
   hyprland hyprlock hyprpaper \
   waybar fuzzel swayosd \
+  grim slurp wl-clipboard copyq \
   ghostty yazi dolphin \
   eza zoxide fzf playerctl \
   pipewire pipewire-pulse wireplumber \
@@ -48,7 +49,7 @@ sudo systemctl enable --now NetworkManager.service bluetooth.service
 sudo systemctl enable sddm.service
 ```
 
-> Note: `swayosd-server`, `waybar`, and `hyprpaper` are autostarted by `.config/hypr/hyprland.lua` inside the Hyprland session.
+> Note: `swayosd-server`, `waybar`, `hyprpaper`, and `copyq --start-server` are autostarted by `.config/hypr/hyprland.lua` inside the Hyprland session.
 
 Additional services/timers enabled on the source machine (enable if desired/applicable):
 
@@ -105,7 +106,7 @@ Run the following checks to confirm replication succeeded:
 1. Verify key binaries and Hyprland version compatibility (configs target Hyprland `0.57.2` Lua format):
    ```bash
    hyprland --version
-   command -v waybar fuzzel swayosd-server ghostty yazi dolphin eza zoxide fzf playerctl yay zen-browser
+   command -v waybar fuzzel swayosd-server grim slurp wl-copy copyq ghostty yazi dolphin eza zoxide fzf playerctl yay zen-browser
    ```
 2. Verify `$HOME/.local/bin/pkg-fzf` is executable (`test -x "$HOME/.local/bin/pkg-fzf"`).
 3. Verify no unintended `/home/meow/` paths remain if `$HOME` is different:
