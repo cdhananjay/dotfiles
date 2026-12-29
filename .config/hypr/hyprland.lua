@@ -387,6 +387,15 @@ hl.window_rule({
     float = true,
 })
 
+-- Floating window for package manager fzf launchers
+hl.window_rule({
+    name   = "pkg-fzf-float",
+    match  = { title = "^(Install Package \\((pacman|yay)\\)|Remove Package)$" },
+    float  = true,
+    size   = "900 600",
+    center = true,
+})
+
 -- Frosted glass blur behind Fuzzel launcher
 hl.layer_rule({
     name         = "blur-launcher",

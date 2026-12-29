@@ -4,6 +4,6 @@ Name=Install Package (yay)
 GenericName=Search and install Arch and AUR packages via yay
 Comment=Fuzzy-search Arch repositories and the AUR and install packages with yay
 Exec=ghostty "--title=Install Package (yay)" -e /home/meow/.local/bin/pkg-fzf install-yay
-Icon=plasmadiscover
+Icon=yay-install
 Terminal=false
 Categories=System;

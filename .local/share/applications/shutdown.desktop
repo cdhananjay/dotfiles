@@ -4,6 +4,6 @@ Name=Shut Down
 GenericName=Power Off
 Comment=Shut down the computer
 Exec=systemctl poweroff
-Icon=system-shutdown
+Icon=power-shutdown
 Terminal=false
 Categories=System;

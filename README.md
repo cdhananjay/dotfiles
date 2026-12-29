@@ -29,11 +29,24 @@ dotfiles/
 │   └── yazi/yazi.toml
 ├── .local/
 │   ├── bin/pkg-fzf
-│   └── share/applications/
-│       ├── package-remove.desktop
-│       ├── pacman-install.desktop
-│       ├── shutdown.desktop
-│       └── yay-install.desktop
+│   └── share/
+│       ├── applications/
+│       │   ├── btop.desktop
+│       │   ├── nm-connection-editor.desktop
+│       │   ├── package-remove.desktop
+│       │   ├── pacman-install.desktop
+│       │   ├── qv4l2.desktop
+│       │   ├── qvidcap.desktop
+│       │   ├── shutdown.desktop
+│       │   ├── uuctl.desktop
+│       │   ├── xgps.desktop
+│       │   ├── xgpsspeed.desktop
+│       │   └── yay-install.desktop
+│       └── icons/hicolor/scalable/apps/
+│           ├── pacman-install.svg
+│           ├── pkg-remove.svg
+│           ├── power-shutdown.svg
+│           └── yay-install.svg
 ├── Pictures/
 │   └── Wallpapers/wallpaper.jpg
 └── sddm/

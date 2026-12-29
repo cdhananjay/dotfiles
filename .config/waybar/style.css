@@ -25,6 +25,7 @@ tooltip label {
 }
 
 /* Floating pill islands matching SwayOSD */
+#custom-launcher,
 #workspaces,
 #window,
 #clock,
@@ -35,6 +36,18 @@ tooltip label {
   border-radius: 999px;
   padding: 0 12px;
   color: #f4f4f5;
+}
+
+/* App launcher button */
+#custom-launcher {
+  font-size: 15px;
+  padding: 0 12px;
+  transition: background 150ms ease, color 150ms ease;
+}
+
+#custom-launcher:hover {
+  background: rgba(39, 39, 42, 0.96);
+  color: #ffffff;
 }
 
 /* Workspaces */
