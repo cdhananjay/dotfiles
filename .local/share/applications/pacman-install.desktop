@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Install Package (pacman)
+GenericName=Search and install Arch packages via pacman
+Comment=Fuzzy-search official Arch repositories and install packages with pacman
+Exec=ghostty "--title=Install Package (pacman)" -e /home/meow/.local/bin/pkg-fzf install-pacman
+Icon=system-software-install
+Terminal=false
+Categories=System;

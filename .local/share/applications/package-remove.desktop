@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Remove Package
+GenericName=Search and uninstall installed packages
+Comment=Fuzzy-search installed packages and remove them with pacman
+Exec=ghostty "--title=Remove Package" -e /home/meow/.local/bin/pkg-fzf remove
+Icon=uninstall
+Terminal=false
+Categories=System;

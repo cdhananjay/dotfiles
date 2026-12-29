@@ -1,0 +1,148 @@
+# Dotfiles
+
+Personal Arch Linux + Hyprland dotfiles, mirroring `$HOME` structure.
+
+> For automated setup by an AI agent, see [AGENTS.md](AGENTS.md).
+
+## Directory Structure
+
+```text
+dotfiles/
+├── .bashrc
+├── .config/
+│   ├── dolphinrc
+│   ├── fuzzel/fuzzel.ini
+│   ├── ghostty/config.ghostty
+│   ├── gtk-3.0/settings.ini
+│   ├── hypr/
+│   │   ├── hyprland.lua
+│   │   ├── hyprlock.conf
+│   │   └── hyprpaper.conf
+│   ├── kdeglobals
+│   ├── mimeapps.list
+│   ├── swayosd/
+│   │   ├── config.toml
+│   │   └── style.css
+│   ├── waybar/
+│   │   ├── config.jsonc
+│   │   └── style.css
+│   └── yazi/yazi.toml
+├── .local/
+│   ├── bin/pkg-fzf
+│   └── share/applications/
+│       ├── package-remove.desktop
+│       ├── pacman-install.desktop
+│       ├── shutdown.desktop
+│       └── yay-install.desktop
+├── Pictures/
+│   └── Wallpapers/wallpaper.jpg
+└── sddm/
+    ├── theme.conf
+    └── hyprlock/
+        ├── Main.qml
+        ├── background.jpg
+        ├── metadata.desktop
+        └── theme.conf
+```
+
+## Requirements
+
+Target system: **Arch Linux** (with Hyprland's Lua config format — currently verified on `hyprland 0.57.2`).
+
+### Official Repository Packages (`pacman`)
+
+| Category | Packages | Used by |
+| --- | --- | --- |
+| Hyprland desktop | `hyprland` `hyprlock` `hyprpaper` | Window manager, lock screen, wallpaper |
+| Bar / Launcher / OSD | `waybar` `fuzzel` `swayosd` | Status bar, app launcher, volume/brightness/media OSD |
+| Terminal & apps | `ghostty` `yazi` `dolphin` | Terminal, TUI file manager (`Super+Shift+F`), GUI file manager |
+| CLI & shell tools | `eza` `zoxide` `fzf` `playerctl` | `.bashrc` aliases/`cd`, `pkg-fzf`, media keys |
+| Audio / Network / Bluetooth | `pipewire` `pipewire-pulse` `wireplumber` `networkmanager` `bluez` `bluetui` `brightnessctl` | Waybar modules (`pulseaudio`, `network` via `nmtui`, `bluetooth` via `bluetui`, `backlight`) |
+| Fonts & icons | `adwaita-fonts` `ttf-adwaitamono-nerd` `breeze-icons` `gnu-free-fonts` | `Adwaita Sans`, `AdwaitaMono Nerd Font (Propo)`, `FreeSans`, `breeze-dark` icons |
+
+Install command:
+
+```bash
+sudo pacman -S --needed \
+  hyprland hyprlock hyprpaper \
+  waybar fuzzel swayosd \
+  ghostty yazi dolphin \
+  eza zoxide fzf playerctl \
+  pipewire pipewire-pulse wireplumber \
+  networkmanager bluez bluetui brightnessctl \
+  adwaita-fonts ttf-adwaitamono-nerd breeze-icons gnu-free-fonts
+```
+
+### AUR Packages
+
+| Package | Used by |
+| --- | --- |
+| `yay` | `.bashrc` (`add-yay` alias) and `.local/bin/pkg-fzf` (`install-yay` mode) |
+| `zen-browser-bin` | Default browser in `.config/hypr/hyprland.lua` (`Super+Shift+B`) and `.config/mimeapps.list` |
+
+Install `yay` if you don't already have it, then:
+
+```bash
+yay -S --needed zen-browser-bin
+```
+
+### System Services
+
+Enable the services referenced by the Waybar modules:
+
+```bash
+sudo systemctl enable --now NetworkManager.service bluetooth.service
+```
+
+> `swayosd-server`, `waybar`, and `hyprpaper` are autostarted by `.config/hypr/hyprland.lua`.
+
+## Setup
+
+### Option 1: Copy directly into `$HOME`
+
+```bash
+cp -r .bashrc .config .local Pictures "$HOME/"
+```
+
+### Option 2: Symlink with GNU Stow
+
+```bash
+sudo pacman -S --needed stow
+stow -d /path/to/dotfiles -t "$HOME" .
+```
+
+After installing the desktop entries, refresh the menu cache if needed:
+
+```bash
+update-desktop-database "$HOME/.local/share/applications"
+```
+
+### Option 3: SDDM Login Screen (matches `hyprlock.conf`)
+
+Install the custom Qt 6 SDDM theme and enable it system-wide:
+
+```bash
+sudo cp -r sddm/hyprlock /usr/share/sddm/themes/
+sudo install -Dm644 sddm/theme.conf /etc/sddm.conf.d/theme.conf
+```
+
+You can preview it without logging out via:
+
+```bash
+sddm-greeter-qt6 --test-mode --theme /usr/share/sddm/themes/hyprlock
+```
+
+## Notes for Other Machines
+
+These files contain machine-specific paths and hardware identifiers you may want to update:
+
+- **Hardcoded `/home/meow/` paths**:
+  - `.config/hypr/hyprpaper.conf` (`path`)
+  - `.config/hypr/hyprlock.conf` (`path`)
+  - `.local/share/applications/{pacman-install,yay-install,package-remove}.desktop` (`Exec`)
+- **Monitor**: `.config/hypr/hyprland.lua` configures `eDP-1` at `1920x1080@144.00`, scale `1.25`.
+- **Laptop devices**: `.config/waybar/config.jsonc` references `nvidia_wmi_ec_backlight`, `BAT1`, and `ACAD`.
+
+## Excluded Files
+
+For privacy and portability, secrets, browser profiles, caches, histories, and app state are intentionally excluded (e.g., `~/.config/gh/`, `~/.config/zen/`, `~/.config/antigravity/`, `~/.config/pulse/`, `~/.config/dconf/`, `~/.config/go/`, `~/.config/session/`, `~/.bash_history`, `~/.viminfo`, `~/.cache/`, `~/.gemini/`).

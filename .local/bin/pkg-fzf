@@ -1,0 +1,70 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+mode="${1:-}"
+pkgs=()
+
+pause() {
+    local status="${1:-0}"
+    echo
+    if ((status == 0)); then
+        read -rn1 -p "Done. Press any key to close... " _
+    else
+        read -rn1 -p "Exited with status ${status}. Press any key to close... " _
+    fi
+    echo
+}
+
+run_action() {
+    local status=0
+    "$@" || status=$?
+    pause "$status"
+}
+
+case "$mode" in
+    install-pacman)
+        mapfile -t pkgs < <(
+            pacman -Slq | fzf --multi \
+                --prompt 'pacman> ' \
+                --header 'Tab: multi-select | Enter: install | Esc: cancel' \
+                --preview 'pacman -Si {1}' \
+                --preview-window 'right,55%,wrap' \
+                || true
+        )
+        if ((${#pkgs[@]} > 0)); then
+            run_action sudo pacman -S -- "${pkgs[@]}"
+        fi
+        ;;
+    install-yay)
+        mapfile -t pkgs < <(
+            yay -Slq | fzf --multi \
+                --prompt 'yay> ' \
+                --header 'Tab: multi-select | Enter: install | Esc: cancel' \
+                --preview 'yay -Si {1} 2>/dev/null || yay -Qi {1}' \
+                --preview-window 'right,55%,wrap' \
+                || true
+        )
+        if ((${#pkgs[@]} > 0)); then
+            run_action yay -S -- "${pkgs[@]}"
+        fi
+        ;;
+    remove)
+        mapfile -t pkgs < <(
+            pacman -Qq | fzf --multi \
+                --prompt 'remove> ' \
+                --header 'Tab: multi-select | Ctrl+E: explicit only | Ctrl+A: all | Enter: remove' \
+                --bind 'ctrl-e:change-prompt(remove-explicit> )+reload(pacman -Qeq)' \
+                --bind 'ctrl-a:change-prompt(remove> )+reload(pacman -Qq)' \
+                --preview 'pacman -Qi {1}' \
+                --preview-window 'right,55%,wrap' \
+                || true
+        )
+        if ((${#pkgs[@]} > 0)); then
+            run_action sudo pacman -Rns -- "${pkgs[@]}"
+        fi
+        ;;
+    *)
+        echo "Usage: $(basename "$0") {install-pacman|install-yay|remove}" >&2
+        exit 1
+        ;;
+esac
