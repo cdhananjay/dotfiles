@@ -40,6 +40,19 @@ If `yay` is not installed, build and install `yay` (or `yay-bin`) from the AUR f
 yay -S --needed zen-browser-bin
 ```
 
+Installed Zen Browser extensions (install manually in-browser or via Firefox Sync):
+
+- Bitwarden Password Manager
+- Block Site
+- Bring Back Leetcode Dislikes
+- ClearURLs
+- Dark Reader
+- Neetly
+- Time Tracker - Web Habit Builder, Website Blocker & Focus Timer
+- uBlock Origin
+- Unhook - Remove YouTube Recommended & Shorts
+- YT Tweaks (import settings from `extensions/yt-tweaks.json`)
+
 ## 3. Enable System Services
 
 Enable the core services required by SDDM and Waybar modules:
@@ -75,13 +88,13 @@ Before or immediately after copying files into `$HOME`, check and update these m
 
 ## 5. Deploy User Dotfiles into `$HOME`
 
-Copy the user configuration directories and files into `$HOME/` (do **not** copy `sddm/`, `README.md`, or `AGENTS.md` into `$HOME/`):
+Copy the user configuration directories and files into `$HOME/` (do **not** copy `sddm/`, `extensions/`, `README.md`, or `AGENTS.md` into `$HOME/`):
 
 ```bash
 cp -r .bashrc .config .local Pictures "$HOME/"
 ```
 
-*(If using GNU Stow instead, make sure `sddm/`, `README.md`, and `AGENTS.md` are ignored via `.stow-local-ignore` before running `stow -d . -t "$HOME" .`.)*
+*(If using GNU Stow instead, make sure `sddm/`, `extensions/`, `README.md`, and `AGENTS.md` are ignored via `.stow-local-ignore` before running `stow -d . -t "$HOME" .`.)*
 
 Then ensure the helper script is executable and refresh the desktop entry cache:
 

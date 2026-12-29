@@ -64,6 +64,8 @@ dotfiles/
 │   ├── 3.png
 │   ├── 4.png
 │   └── Wallpapers/wallpaper.jpg
+├── extensions/
+│   └── yt-tweaks.json
 └── sddm/
     ├── theme.conf
     └── hyprlock/
@@ -115,6 +117,19 @@ Install `yay` if you don't already have it, then:
 ```bash
 yay -S --needed zen-browser-bin
 ```
+
+#### Zen Browser Extensions
+
+- Bitwarden Password Manager
+- Block Site
+- Bring Back Leetcode Dislikes
+- ClearURLs
+- Dark Reader
+- Neetly
+- Time Tracker - Web Habit Builder, Website Blocker & Focus Timer
+- uBlock Origin
+- Unhook - Remove YouTube Recommended & Shorts
+- YT Tweaks ([extensions/yt-tweaks.json](extensions/yt-tweaks.json))
 
 ### System Services
 
