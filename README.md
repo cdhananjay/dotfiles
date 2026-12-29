@@ -90,6 +90,7 @@ Target system: **Arch Linux** (with Hyprland's Lua config format — currently v
 | CLI & shell tools | `eza` `zoxide` `fzf` `playerctl` | `.bashrc` aliases/`cd`, `pkg-fzf`, media keys |
 | Audio / Network / Bluetooth | `pipewire` `pipewire-pulse` `wireplumber` `networkmanager` `bluez` `bluetui` `brightnessctl` | Waybar modules (`pulseaudio`, `network` via `nmtui`, `bluetooth` via `bluetui`, `backlight`) |
 | Fonts & icons | `adwaita-fonts` `ttf-adwaitamono-nerd` `breeze-icons` `gnu-free-fonts` | `Adwaita Sans`, `AdwaitaMono Nerd Font (Propo)`, `FreeSans`, `breeze-dark` icons |
+| Graphics (Intel iGPU) | `vulkan-intel` | Prevents GTK 4 apps (e.g. `swayosd-server`) from waking the NVIDIA dGPU on hybrid laptops |
 
 Install command:
 
@@ -102,7 +103,8 @@ sudo pacman -S --needed \
   eza zoxide fzf playerctl \
   pipewire pipewire-pulse wireplumber \
   networkmanager bluez bluetui brightnessctl \
-  adwaita-fonts ttf-adwaitamono-nerd breeze-icons gnu-free-fonts
+  adwaita-fonts ttf-adwaitamono-nerd breeze-icons gnu-free-fonts \
+  vulkan-intel
 ```
 
 ### AUR Packages

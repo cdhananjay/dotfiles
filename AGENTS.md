@@ -23,7 +23,7 @@ sudo pacman -S --needed \
   pipewire pipewire-pulse wireplumber \
   networkmanager bluez bluetui brightnessctl \
   adwaita-fonts ttf-adwaitamono-nerd breeze-icons gnu-free-fonts \
-  sddm
+  vulkan-intel sddm
 ```
 
 Optional system utilities enabled on the source machine:
