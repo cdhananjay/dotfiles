@@ -113,11 +113,12 @@ sudo pacman -S --needed \
 | --- | --- |
 | `yay` | `.bashrc` (`add-yay` alias) and `.local/bin/pkg-fzf` (`install-yay` mode) |
 | `zen-browser-bin` | Default browser in `.config/hypr/hyprland.lua` (`Super+Shift+B`) and `.config/mimeapps.list` |
+| `xdm-app-bin` | Xtreme Download Manager (paired with the XDM Browser Monitor v9+ extension) |
 
 Install `yay` if you don't already have it, then:
 
 ```bash
-yay -S --needed zen-browser-bin
+yay -S --needed zen-browser-bin xdm-app-bin
 ```
 
 #### Zen Browser Extensions
@@ -131,6 +132,7 @@ yay -S --needed zen-browser-bin
 - Time Tracker - Web Habit Builder, Website Blocker & Focus Timer
 - uBlock Origin
 - Unhook - Remove YouTube Recommended & Shorts
+- XDM Browser Monitor v9+
 - YT Tweaks ([extensions/yt-tweaks.json](extensions/yt-tweaks.json))
 
 ### System Services

@@ -37,7 +37,7 @@ sudo pacman -S --needed power-profiles-daemon ufw
 If `yay` is not installed, build and install `yay` (or `yay-bin`) from the AUR first, then install:
 
 ```bash
-yay -S --needed zen-browser-bin
+yay -S --needed zen-browser-bin xdm-app-bin
 ```
 
 Installed Zen Browser extensions (install manually in-browser or via Firefox Sync):
@@ -51,6 +51,7 @@ Installed Zen Browser extensions (install manually in-browser or via Firefox Syn
 - Time Tracker - Web Habit Builder, Website Blocker & Focus Timer
 - uBlock Origin
 - Unhook - Remove YouTube Recommended & Shorts
+- XDM Browser Monitor v9+
 - YT Tweaks (import settings from `extensions/yt-tweaks.json`)
 
 ## 3. Enable System Services
@@ -119,7 +120,7 @@ Run the following checks to confirm replication succeeded:
 1. Verify key binaries and Hyprland version compatibility (configs target Hyprland `0.57.2` Lua format):
    ```bash
    hyprland --version
-   command -v waybar fuzzel swayosd-server grim slurp wl-copy copyq ghostty yazi dolphin eza zoxide fzf playerctl yay zen-browser
+   command -v waybar fuzzel swayosd-server grim slurp wl-copy copyq ghostty yazi dolphin eza zoxide fzf playerctl yay zen-browser xdm-app
    ```
 2. Verify `$HOME/.local/bin/pkg-fzf` is executable (`test -x "$HOME/.local/bin/pkg-fzf"`).
 3. Verify no unintended `/home/meow/` paths remain if `$HOME` is different:
