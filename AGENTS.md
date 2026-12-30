@@ -84,7 +84,8 @@ Before or immediately after copying files into `$HOME`, check and update these m
    - `.local/share/applications/yay-install.desktop` (`Exec`)
    - `.local/share/applications/package-remove.desktop` (`Exec`)
 2. **Monitor configuration** in `.config/hypr/hyprland.lua`:
-   - Source machine uses `eDP-1` at `1920x1080@144.00`, scale `1.25`. Check `hyprctl monitors` on the target hardware and adjust if needed.
+   - Source machine uses `eDP-1` at `1920x1080@144.00`, scale `1.25`, with `xwayland.force_zero_scaling = true`.
+   - `.local/share/applications/vlc.desktop` launches VLC with `QT_QPA_PLATFORM=xcb QT_SCALE_FACTOR=1.25` so Qt 5 renders sharply under XWayland at that scale. Check `hyprctl monitors` on the target hardware and adjust both `scale` and `QT_SCALE_FACTOR` if needed.
 3. **Laptop hardware identifiers** in `.config/waybar/config.jsonc`:
    - Source machine references `nvidia_wmi_ec_backlight`, `BAT1`, and `ACAD`. Check `/sys/class/backlight/` and `/sys/class/power_supply/` on the target machine and update accordingly.
 

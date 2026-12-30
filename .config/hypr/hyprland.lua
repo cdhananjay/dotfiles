@@ -100,6 +100,10 @@ hl.env("QT_QPA_PLATFORMTHEME", "gtk3")
 
 -- Refer to https://wiki.hypr.land/configuring/core/config-options/
 hl.config({
+    xwayland = {
+        force_zero_scaling = true,
+    },
+
     general = {
         gaps_in  = 5,
         gaps_out = 20,

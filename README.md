@@ -50,6 +50,7 @@ dotfiles/
 │       │   ├── qvidcap.desktop
 │       │   ├── shutdown.desktop
 │       │   ├── uuctl.desktop
+│       │   ├── vlc.desktop
 │       │   ├── xgps.desktop
 │       │   ├── xgpsspeed.desktop
 │       │   └── yay-install.desktop
@@ -191,7 +192,7 @@ These files contain machine-specific paths and hardware identifiers you may want
   - `.config/hypr/hyprpaper.conf` (`path`)
   - `.config/hypr/hyprlock.conf` (`path`)
   - `.local/share/applications/{pacman-install,yay-install,package-remove}.desktop` (`Exec`)
-- **Monitor**: `.config/hypr/hyprland.lua` configures `eDP-1` at `1920x1080@144.00`, scale `1.25`.
+- **Monitor**: `.config/hypr/hyprland.lua` configures `eDP-1` at `1920x1080@144.00`, scale `1.25`, with `xwayland.force_zero_scaling = true`. `.local/share/applications/vlc.desktop` sets `QT_QPA_PLATFORM=xcb QT_SCALE_FACTOR=1.25` to match that scale so VLC renders sharply; update `QT_SCALE_FACTOR` if you use a different monitor scale.
 - **Laptop devices**: `.config/waybar/config.jsonc` references `nvidia_wmi_ec_backlight`, `BAT1`, and `ACAD`.
 
 ## Excluded Files
