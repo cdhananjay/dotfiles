@@ -19,6 +19,7 @@ sudo pacman -S --needed \
   waybar fuzzel swayosd \
   grim slurp wl-clipboard copyq \
   ghostty yazi dolphin \
+  vlc vlc-plugins-all \
   eza zoxide fzf playerctl \
   pipewire pipewire-pulse wireplumber \
   networkmanager bluez bluetui brightnessctl \
@@ -120,7 +121,7 @@ Run the following checks to confirm replication succeeded:
 1. Verify key binaries and Hyprland version compatibility (configs target Hyprland `0.57.2` Lua format):
    ```bash
    hyprland --version
-   command -v waybar fuzzel swayosd-server grim slurp wl-copy copyq ghostty yazi dolphin eza zoxide fzf playerctl yay zen-browser xdm-app
+   command -v waybar fuzzel swayosd-server grim slurp wl-copy copyq ghostty yazi dolphin vlc eza zoxide fzf playerctl yay zen-browser xdm-app
    ```
 2. Verify `$HOME/.local/bin/pkg-fzf` is executable (`test -x "$HOME/.local/bin/pkg-fzf"`).
 3. Verify no unintended `/home/meow/` paths remain if `$HOME` is different:
