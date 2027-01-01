@@ -89,6 +89,7 @@ Target system: **Arch Linux** (with Hyprland's Lua config format — currently v
 | Screenshots / Clipboard | `grim` `slurp` `wl-clipboard` `copyq` | Region/full screenshots (`Print` / `Shift+Print`), clipboard history (`Super+V`) |
 | Terminal & apps | `ghostty` `yazi` `dolphin` | Terminal, TUI file manager (`Super+Shift+F`), GUI file manager |
 | Media | `vlc` `vlc-plugins-all` | Media player with full codec/plugin support (H.264/FFmpeg, subtitles, etc.) |
+| Screen recording | `gpu-screen-recorder-ui` | ShadowPlay-style fullscreen overlay UI for GPU Screen Recorder |
 | CLI & shell tools | `eza` `zoxide` `fzf` `playerctl` | `.bashrc` aliases/`cd`, `pkg-fzf`, media keys |
 | Audio / Network / Bluetooth | `pipewire` `pipewire-pulse` `wireplumber` `networkmanager` `bluez` `bluetui` `brightnessctl` | Waybar modules (`pulseaudio`, `network` via `nmtui`, `bluetooth` via `bluetui`, `backlight`) |
 | Fonts & icons | `adwaita-fonts` `ttf-adwaitamono-nerd` `breeze-icons` `gnu-free-fonts` | `Adwaita Sans`, `AdwaitaMono Nerd Font (Propo)`, `FreeSans`, `breeze-dark` icons |
@@ -102,7 +103,7 @@ sudo pacman -S --needed \
   waybar fuzzel swayosd \
   grim slurp wl-clipboard copyq \
   ghostty yazi dolphin \
-  vlc vlc-plugins-all \
+  vlc vlc-plugins-all gpu-screen-recorder-ui \
   eza zoxide fzf playerctl \
   pipewire pipewire-pulse wireplumber \
   networkmanager bluez bluetui brightnessctl \
